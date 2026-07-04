@@ -18,33 +18,33 @@ public class IngressoController {
         this.service = service;
     }
 
-    @PostMapping
+    @PostMapping("criarIngresso")
     public ResponseEntity<Ingresso> create(@RequestBody Ingresso entity) {
         return new ResponseEntity<>(service.create(entity), HttpStatus.CREATED);
     }
 
-    @GetMapping
+    @GetMapping("listarTodosIngressos")
     public ResponseEntity<List<Ingresso>> findAll() {
         return ResponseEntity.ok(service.findAll());
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("listarIngresso/{id}")
     public ResponseEntity<Ingresso> findById(@PathVariable Long id) {
         return ResponseEntity.ok(service.findById(id));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("atualizarIngresso/{id}")
     public ResponseEntity<Ingresso> update(@PathVariable Long id, @RequestBody Ingresso entity) {
         return ResponseEntity.ok(service.update(id, entity));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("deletarIngresso/{id}")
     public ResponseEntity<Void> deleteById(@PathVariable Long id) {
         service.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/{id}/encerrar-venda")
+    @PatchMapping("encerrarVenda/{id}")
     public ResponseEntity<Ingresso> encerrarVenda(@PathVariable Long id) {
         return ResponseEntity.ok(service.encerrarVenda(id));
     }
