@@ -18,33 +18,33 @@ public class LocalController {
         this.service = service;
     }
 
-    @PostMapping
+    @PostMapping("criarLocal")
     public ResponseEntity<Local> create(@RequestBody Local entity) {
         return new ResponseEntity<>(service.create(entity), HttpStatus.CREATED);
     }
 
-    @GetMapping
+    @GetMapping("listarTodosLocais")
     public ResponseEntity<List<Local>> findAll() {
         return ResponseEntity.ok(service.findAll());
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("listarLocal/{id}")
     public ResponseEntity<Local> findById(@PathVariable Long id) {
         return ResponseEntity.ok(service.findById(id));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("atualizarLocal/{id}")
     public ResponseEntity<Local> update(@PathVariable Long id, @RequestBody Local entity) {
         return ResponseEntity.ok(service.update(id, entity));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("deletarLocal/{id}")
     public ResponseEntity<Void> deleteById(@PathVariable Long id) {
         service.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/{id}/bloquear")
+    @PatchMapping("bloquearLocal/{id}")
     public ResponseEntity<Local> bloquearLocal(@PathVariable Long id) {
         return ResponseEntity.ok(service.bloquearLocal(id));
     }

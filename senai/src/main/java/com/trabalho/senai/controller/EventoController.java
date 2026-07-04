@@ -20,34 +20,33 @@ public class EventoController {
         this.service = service;
     }
 
-    @PostMapping
+    @PostMapping("criarEvento")
     public ResponseEntity<Evento> create(@Valid @RequestBody Evento entity) {
         return new ResponseEntity<>(service.create(entity), HttpStatus.CREATED);
     }
 
-    @GetMapping
+    @GetMapping("listarTodosEvento")
     public ResponseEntity<List<Evento>> findAll() {
         return ResponseEntity.ok(service.findAll());
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("listarEvento/{id}")
     public ResponseEntity<Evento> findById(@PathVariable Long id) {
         return ResponseEntity.ok(service.findById(id));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("atualizarEvento/{id}")
     public ResponseEntity<Evento> update(@PathVariable Long id, @RequestBody Evento entity) {
         return ResponseEntity.ok(service.update(id, entity));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("deletarEvento/{id}")
     public ResponseEntity<Void> deleteById(@PathVariable Long id) {
         service.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 
-    // Rota do Serviço Adicional
-    @PatchMapping("/{id}/encerrar")
+    @PatchMapping("encerrarEvento/{id}/encerrar")
     public ResponseEntity<Evento> encerrarEvento(@PathVariable Long id) {
         return ResponseEntity.ok(service.encerrarEvento(id));
     }
