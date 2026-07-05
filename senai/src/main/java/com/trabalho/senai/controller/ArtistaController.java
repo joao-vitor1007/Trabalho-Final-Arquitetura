@@ -18,33 +18,33 @@ public class ArtistaController {
         this.service = service;
     }
 
-    @PostMapping("criarArtista")
+    @PostMapping("/criarArtista")
     public ResponseEntity<Artista> create(@RequestBody Artista entity) {
         return new ResponseEntity<>(service.create(entity), HttpStatus.CREATED);
     }
 
-    @GetMapping("lsitarTodosArtistas")
+    @GetMapping("/lsitarTodosArtistas")
     public ResponseEntity<List<Artista>> findAll() {
         return ResponseEntity.ok(service.findAll());
     }
 
-    @GetMapping("listarArtista/{id}")
+    @GetMapping("/listarArtista/{id}")
     public ResponseEntity<Artista> findById(@PathVariable Long id) {
         return ResponseEntity.ok(service.findById(id));
     }
 
-    @PutMapping("atualizarArtista/{id}")
+    @PutMapping("/atualizarArtista/{id}")
     public ResponseEntity<Artista> update(@PathVariable Long id, @RequestBody Artista entity) {
         return ResponseEntity.ok(service.update(id, entity));
     }
 
-    @DeleteMapping("deletarArtista/{id}")
+    @DeleteMapping("/deletarArtista/{id}")
     public ResponseEntity<Void> deleteById(@PathVariable Long id) {
         service.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("atualizarCache/{id}/cache")
+    @PatchMapping("/atualizarCache/{id}/cache")
     public ResponseEntity<Artista> atualizarCache(@PathVariable Long id, @RequestBody Artista artistaDetails) {
         return ResponseEntity.ok(service.atualizarCache(id, artistaDetails));
     }
