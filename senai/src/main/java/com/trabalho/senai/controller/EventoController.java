@@ -20,33 +20,33 @@ public class EventoController {
         this.service = service;
     }
 
-    @PostMapping("criarEvento")
+    @PostMapping("/criarEvento")
     public ResponseEntity<Evento> create(@Valid @RequestBody Evento entity) {
         return new ResponseEntity<>(service.create(entity), HttpStatus.CREATED);
     }
 
-    @GetMapping("listarTodosEvento")
+    @GetMapping("/listarTodosEvento")
     public ResponseEntity<List<Evento>> findAll() {
         return ResponseEntity.ok(service.findAll());
     }
 
-    @GetMapping("listarEvento/{id}")
+    @GetMapping("/listarEvento/{id}")
     public ResponseEntity<Evento> findById(@PathVariable Long id) {
         return ResponseEntity.ok(service.findById(id));
     }
 
-    @PutMapping("atualizarEvento/{id}")
+    @PutMapping("/atualizarEvento/{id}")
     public ResponseEntity<Evento> update(@PathVariable Long id, @RequestBody Evento entity) {
         return ResponseEntity.ok(service.update(id, entity));
     }
 
-    @DeleteMapping("deletarEvento/{id}")
+    @DeleteMapping("/deletarEvento/{id}")
     public ResponseEntity<Void> deleteById(@PathVariable Long id) {
         service.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("encerrarEvento/{id}/encerrar")
+    @PatchMapping("/encerrarEvento/{id}/encerrar")
     public ResponseEntity<Evento> encerrarEvento(@PathVariable Long id) {
         return ResponseEntity.ok(service.encerrarEvento(id));
     }
