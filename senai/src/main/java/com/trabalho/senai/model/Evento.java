@@ -82,5 +82,7 @@ public class Evento {
         return status;
     }
 
-    public void setStatus(String status) { this.status = status; status; }
+    public void setStatus(String status) {
+    this.status = status;
+}
 }
