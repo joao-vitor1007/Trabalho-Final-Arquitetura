@@ -98,5 +98,3 @@ com.trabalho.senai
 ├── repository/   → acesso a dados (Spring Data JPA)
 └── model/        → entidades JPA (@Entity)
 ```
-
-## Observação
